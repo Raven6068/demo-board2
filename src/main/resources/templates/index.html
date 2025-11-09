@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>게시판 메인</title>
+</head>
+<body>
+<div th:if="${session.user == null}">
+    <a href="/user/login">로그인</a> |
+    <a href="/user/signup">회원가입</a>
+</div>
+
+<div th:if="${session.user != null}">
+    <b th:text="${session.user.name}"></b>님 환영합니다! |
+    <a href="/user/logout">로그아웃</a>
+</div>
+
+<h2>게시글 작성</h2>
+<form th:action="@{/post}" method="post">
+    제목: <input type="text" name="title"><br>
+    내용: <textarea name="content"></textarea><br>
+    글쓴이: <input type="text" name="author"
+                th:value="${session.user != null ? session.user.username : ''}" readonly><br>
+    <button type="submit">등록</button>
+</form>
+
+<h3>게시글 목록</h3>
+<table border="1">
+    <tr><th>제목</th><th>작성자</th><th>조회수</th></tr>
+    <tr th:each="post : ${posts}">
+        <td><a th:href="@{'/post/' + ${post.id}}" th:text="${post.title}"></a></td>
+        <td th:text="${post.author}"></td>
+        <td th:text="${post.views}"></td>
+    </tr>
+</table>
+</body>
+</html>
